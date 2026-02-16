@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Scratch Font Injector</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 16px;
+            font-size: 16px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Scratch Font Injector</h2>
+
+    <div class="section">
+        <p><strong>1. Choose Font (.ttf or .otf)</strong></p>
+        <input type="file" id="fontFile" accept=".ttf,.otf">
+    </div>
+
+    <div class="section">
+        <p><strong>2. Choose Scratch Project (.sb3)</strong></p>
+        <input type="file" id="sb3File" accept=".sb3">
+    </div>
+
+    <div class="section">
+        <p><strong>3. Injection Mode</strong></p>
+        <label>
+            <input type="radio" name="mode" value="replace" checked>
+            Replace previous fonts
+        </label><br>
+        <label>
+            <input type="radio" name="mode" value="append">
+            Append on top
+        </label>
+    </div>
+
+    <button onclick="startInjection()">Inject Font</button>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
