@@ -134,9 +134,22 @@ function processProject(zip) {
 
             const glyph = font.charToGlyph(char);
             const scale = fontSize / font.unitsPerEm;
-            const width = Math.round(glyph.advanceWidth * scale);
+            const advanceWidth = glyph.advanceWidth * scale;
 
-            const path = font.getPath(char, 240, 180, fontSize).toPathData(3);
+            // Render the path at a temporary origin so we can measure its real bounds
+            const tempPath = font.getPath(char, 0, 180, fontSize);
+            const bbox = tempPath.getBoundingBox();
+
+            // Offset so the leftmost ink (bbox.x1) lands exactly on x=240 (the centerline).
+            // No whitespace remains between the centerline and the character's left edge.
+            const offsetX = 240 - bbox.x1;
+
+            // Width is the visible glyph width from the centerline to the right edge of the ink.
+            // Falls back to advanceWidth for whitespace glyphs (where bbox is empty/invalid).
+            const inkWidth = bbox.x2 - bbox.x1;
+            const width = Math.round(isFinite(inkWidth) && inkWidth > 0 ? inkWidth : advanceWidth);
+
+            const path = font.getPath(char, offsetX, 180, fontSize).toPathData(3);
 
             const svg = `
 <svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
